@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Coupon Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1 id="app-title">Nexus Marketplace - Customer View</h1>
+        <div class="mode-toggle">
+            <button id="toggle-mode-btn" onclick="toggleMode()">Switch to Admin View</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="customer-view" class="view-section active-view">
+            <h2>Available Coupons</h2>
+            <div id="customer-grid" class="product-grid">
+                </div>
+        </div>
+
+        <div id="admin-view" class="view-section">
+            <div class="card">
+                <h3>Create New Coupon</h3>
+                <form id="create-coupon-form" onsubmit="handleCreateCoupon(event)">
+                    <div class="form-group">
+                        <label>Coupon Name</label>
+                        <input type="text" id="admin-name" required placeholder="e.g. Amazon $100 Giftcard">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="admin-desc" placeholder="Brief details...">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="url" id="admin-img" required placeholder="https://example.com/image.png">
+                        <small class="field-hint">Use a direct image URL ending in `.png`, `.jpg`, or `.webp`. Google image result links usually will not work.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Cost Price ($)</label>
+                        <input type="number" step="0.01" id="admin-cost" required placeholder="80.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Margin Percentage (%)</label>
+                        <input type="number" step="0.01" id="admin-margin" required placeholder="25">
+                    </div>
+                    <div class="form-group">
+                        <label>Coupon Value Type</label>
+                        <select id="admin-value-type" class="form-input">
+                            <option value="STRING">String (Code / Text)</option>
+                            <option value="IMAGE">Image (Barcode / QR URL)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Secret Coupon Code / Asset Value</label>
+                        <input type="text" id="admin-value" required placeholder="SECRET-CODE-1234">
+                    </div>
+                    <button type="submit" class="submit-btn">Create Coupon</button>
+                </form>
+            </div>
+
+            <h2>All Inventory Management</h2>
+            <div id="admin-grid" class="product-grid">
+                </div>
+        </div>
+    </div>
+
+    <div id="purchase-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button id="purchase-modal-close" class="modal-close" type="button" onclick="closePurchaseModal()">
+                ×
+            </button>
+            <h3>Purchase Successful</h3>
+            <p id="purchase-modal-type"></p>
+            <div id="purchase-modal-content" class="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

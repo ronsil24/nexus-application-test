@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # 1. DATABASE SERVICE: Sets up a pre-configured PostgreSQL database
+  db:
+    image: postgres:15-alpine
+    container_name: nexus_postgres_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexus_password_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-coupon_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. BACKEND SERVICE: Builds and runs our FastAPI application
+  web:
+    build: .
+    container_name: nexus_backend_api
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-nexus_password_2026}@db:5432/${POSTGRES_DB:-coupon_db}
+      RESELLER_API_TOKEN: ${RESELLER_API_TOKEN:-dev-reseller-token}
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db # Makes sure the database starts BEFORE the backend tries to connect to it
+
+volumes:
+  postgres_data: # Persists our data so coupons aren't deleted if the container stops
